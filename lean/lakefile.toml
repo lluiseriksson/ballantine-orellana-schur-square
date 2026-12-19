@@ -1,0 +1,8 @@
+name = "bo14"
+defaultTargets = ["BO14"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "BO14"
