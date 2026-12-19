@@ -795,6 +795,228 @@
         }
       ]
     },
+    "nu28": {
+      "added_box": [
+        4,
+        4
+      ],
+      "bo14_c1_c2": false,
+      "bo14_c1_prime": false,
+      "first_neg": null,
+      "mu": [
+        8,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1
+      ],
+      "nu": [
+        8,
+        6,
+        5,
+        3,
+        3,
+        2,
+        1
+      ],
+      "nu_conj": [
+        7,
+        6,
+        5,
+        3,
+        3,
+        2,
+        1,
+        1
+      ],
+      "per_k": [
+        {
+          "k": 0,
+          "neg": 0,
+          "pairs": 0,
+          "zeros": 0
+        },
+        {
+          "k": 1,
+          "neg": 0,
+          "pairs": 1,
+          "zeros": 1
+        },
+        {
+          "k": 2,
+          "neg": 0,
+          "pairs": 4,
+          "zeros": 0
+        },
+        {
+          "k": 3,
+          "neg": 0,
+          "pairs": 9,
+          "zeros": 0
+        },
+        {
+          "k": 4,
+          "neg": 0,
+          "pairs": 25,
+          "zeros": 0
+        },
+        {
+          "k": 5,
+          "neg": 0,
+          "pairs": 49,
+          "zeros": 0
+        },
+        {
+          "k": 6,
+          "neg": 0,
+          "pairs": 120,
+          "zeros": 0
+        },
+        {
+          "k": 7,
+          "neg": 0,
+          "pairs": 222,
+          "zeros": 2
+        },
+        {
+          "k": 8,
+          "neg": 0,
+          "pairs": 439,
+          "zeros": 2
+        },
+        {
+          "k": 9,
+          "neg": 0,
+          "pairs": 729,
+          "zeros": 0
+        },
+        {
+          "k": 10,
+          "neg": 0,
+          "pairs": 1296,
+          "zeros": 0
+        },
+        {
+          "k": 11,
+          "neg": 0,
+          "pairs": 2025,
+          "zeros": 0
+        },
+        {
+          "k": 12,
+          "neg": 0,
+          "pairs": 3360,
+          "zeros": 0
+        },
+        {
+          "k": 13,
+          "neg": 0,
+          "pairs": 4891,
+          "zeros": 4
+        },
+        {
+          "k": 14,
+          "neg": 0,
+          "pairs": 7050,
+          "zeros": 3
+        },
+        {
+          "k": 15,
+          "neg": 0,
+          "pairs": 9604,
+          "zeros": 0
+        },
+        {
+          "k": 16,
+          "neg": 0,
+          "pairs": 12769,
+          "zeros": 0
+        },
+        {
+          "k": 17,
+          "neg": 0,
+          "pairs": 15867,
+          "zeros": 0
+        },
+        {
+          "k": 18,
+          "neg": 0,
+          "pairs": 18459,
+          "zeros": 6
+        },
+        {
+          "k": 19,
+          "neg": 0,
+          "pairs": 19574,
+          "zeros": 4
+        },
+        {
+          "k": 20,
+          "neg": 0,
+          "pairs": 19029,
+          "zeros": 0
+        },
+        {
+          "k": 21,
+          "neg": 0,
+          "pairs": 16636,
+          "zeros": 0
+        },
+        {
+          "k": 22,
+          "neg": 0,
+          "pairs": 12544,
+          "zeros": 0
+        },
+        {
+          "k": 23,
+          "neg": 0,
+          "pairs": 7907,
+          "zeros": 3
+        },
+        {
+          "k": 24,
+          "neg": 0,
+          "pairs": 3964,
+          "zeros": 0
+        },
+        {
+          "k": 25,
+          "neg": 0,
+          "pairs": 1444,
+          "zeros": 0
+        },
+        {
+          "k": 26,
+          "neg": 0,
+          "pairs": 319,
+          "zeros": 4
+        },
+        {
+          "k": 27,
+          "neg": 0,
+          "pairs": 36,
+          "zeros": 0
+        },
+        {
+          "k": 28,
+          "neg": 0,
+          "pairs": 1,
+          "zeros": 1
+        }
+      ],
+      "self_conjugate_mu": false,
+      "self_conjugate_nu": false,
+      "staircase_cond": true,
+      "total_neg": 0,
+      "total_nonzero_nu_pairs": 158373,
+      "total_zeros": 30,
+      "weight_mu": 29,
+      "weight_nu": 28,
+      "zeros": null
+    },
     "nu35": {
       "added_box": [
         4,
@@ -1549,6 +1771,11 @@
     "bo14_discrepancies": 0,
     "pairs_checked": 1770,
     "staircase_discrepancies": 0
+  },
+  "exhaustive_staircase_positivity_n_le_26": {
+    "conjugation_reps": 3462,
+    "failures": 0,
+    "total_pairs": 6894
   },
   "lex_minimality": {
     "all_partitions_n_le_12": 271,

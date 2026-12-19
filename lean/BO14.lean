@@ -517,6 +517,16 @@ theorem nu27_missing_delta7 : missingFromStaircase nu27 7 = [(4, 4)] := by decid
 theorem nu27_contains_delta6 : containsList nu27 (staircaseList 6) = true := by decide
 theorem nu27_fails_c1prime : checkC1PrimeAt nu27 7 = false := by decide
 
+def nu28 : List Nat := [8, 6, 5, 3, 3, 2, 1]
+def mu28 : List Nat := [8, 6, 5, 4, 3, 2, 1]
+
+theorem nu28_valid : isValidPart nu28 = true := by decide
+theorem mu28_valid : isValidPart mu28 = true := by decide
+theorem nu28_weight : nu28.sum = 28 := by decide
+theorem nu28_missing_delta7 : missingFromStaircase nu28 7 = [(4, 4)] := by decide
+theorem nu28_contains_delta6 : containsList nu28 (staircaseList 6) = true := by decide
+theorem nu28_fails_c1prime : checkC1PrimeAt nu28 7 = false := by decide
+
 theorem nu35_valid : isValidPart nu35 = true := by decide
 theorem mu35_valid : isValidPart mu35 = true := by decide
 theorem mu35_eq_delta8 : mu35 = staircaseList 8 := by decide
@@ -555,6 +565,7 @@ def checkC1Any (ν : List Nat) : Bool :=
 theorem nu5_in_c1 : checkC1Any nu5 = true := by decide
 theorem nu14_in_c1 : checkC1Any nu14 = true := by decide
 theorem nu27_fails_c1 : checkC1Any nu27 = false := by decide
+theorem nu28_fails_c1 : checkC1Any nu28 = false := by decide
 theorem nu35_fails_c1 : checkC1Any nu35 = false := by decide
 
 /-- Check that `nu5` and `nu14` and `nu27` are NOT corner-symmetric in the BO14 sense:

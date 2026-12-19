@@ -48,3 +48,10 @@ import BO14
 #print axioms BO14.nu5_in_c1
 #print axioms BO14.nu14_in_c1
 #print axioms BO14.nu5_not_cs_witness
+#print axioms BO14.nu28_valid
+#print axioms BO14.mu28_valid
+#print axioms BO14.nu28_weight
+#print axioms BO14.nu28_missing_delta7
+#print axioms BO14.nu28_contains_delta6
+#print axioms BO14.nu28_fails_c1prime
+#print axioms BO14.nu28_fails_c1

@@ -59,7 +59,7 @@ def main():
                 "neg": int(m.group(7)),
                 "zeros": int(m.group(8)),
             }
-    assert set(rows.keys()) == {"nu5", "nu14", "nu27", "nu35"}, f"Unexpected parsed rows: {rows}"
+    assert set(rows.keys()) == {"nu5", "nu14", "nu27", "nu28", "nu35"}, f"Unexpected parsed rows: {rows}"
     for key, r in rows.items():
         c = certs["certificates"][key]
         assert r["weight"] == c["weight_nu"], f"{key} weight mismatch"
@@ -74,19 +74,22 @@ def main():
     app = tex[tex.index(r"\appendix"):]
     for s in [
         f"all {certs['lex_minimality']['all_partitions_n_le_12']} partitions",
-        f"all {certs['lex_minimality']['type1_partitions_n_le_16']} type~1 partitions",
-        "all 1{,}770 pairs",
-        "all 10{,}979 pairs",
-        "48 audited declarations",
+        f"all {certs['lex_minimality']['type1_partitions_n_le_16']} directly oriented type~1 partitions",
+        "1{,}770 pairs",
+        "10{,}979 pairs",
+        "all 55 declarations",
     ]:
         assert s in app, f"Missing expected string in Appendix A: {s}"
     assert certs["exhaustive_covering_n_le_14"]["pairs_checked"] == 1770
     assert certs["equivalence_n_le_20"]["pairs_checked"] == 10979
+    le26 = json.loads((ROOT / "data" / "staircase_le26.json").read_text(encoding="utf-8"))
+    assert le26["total_pairs"] == 6894 and le26["conjugation_reps"] == 3462 and le26["failures"] == 0
+    assert "all 6{,}894 staircase candidate pairs" in app
 
     # 4. Verify AuditAxioms.lean exact declaration list matches Appendix A verbatim
     audit_src = (ROOT / "lean" / "AuditAxioms.lean").read_text(encoding="utf-8")
     decls = re.findall(r"^#print axioms BO14\.(\S+)\s*$", audit_src, flags=re.M)
-    assert len(decls) == 48, f"Expected 48 audited decls, got {len(decls)}"
+    assert len(decls) == 55, f"Expected 55 audited decls, got {len(decls)}"
     for d in decls:
         escaped = d.replace("_", r"\_")
         assert escaped in app, f"Lean declaration {d} missing from Appendix A"
@@ -102,7 +105,7 @@ def main():
             check=True,
         )
         lines = [ln.strip() for ln in res.stdout.splitlines() if ln.strip()]
-        assert len(lines) == 48, f"Expected 48 axiom lines, got {len(lines)}"
+        assert len(lines) == 55, f"Expected 55 axiom lines, got {len(lines)}"
         allowed = {"propext", "Classical.choice", "Quot.sound"}
         counts = {"none": 0, "propext": 0, "pq": 0, "pcq": 0}
         for ln in lines:
@@ -120,7 +123,7 @@ def main():
                     counts["pcq"] += 1
                 else:
                     raise AssertionError(f"Unexpected axiom subset: {ax}")
-        assert counts == {"none": 22, "propext": 14, "pq": 3, "pcq": 9}, f"Count mismatch: {counts}"
+        assert counts == {"none": 26, "propext": 17, "pq": 3, "pcq": 9}, f"Count mismatch: {counts}"
 
     # 6. Verify LF line endings in tracked text files
     for p in list(ROOT.rglob("*.py")) + list(ROOT.rglob("*.lean")) + [ROOT / "paper" / "main.tex"]:
@@ -129,7 +132,7 @@ def main():
         raw = p.read_bytes()
         assert b"\r\n" not in raw, f"CRLF found in {p}"
 
-    print(f"check_tex_parity PASS: 4/4 Table 2 rows, {len(decls)}/48 Lean decls, axiom counts verified, 0 forbidden dashes, LF OK.")
+    print(f"check_tex_parity PASS: 5/5 Table 2 rows, {len(decls)}/55 Lean decls, axiom counts verified, 0 forbidden dashes, LF OK.")
 
 
 if __name__ == "__main__":

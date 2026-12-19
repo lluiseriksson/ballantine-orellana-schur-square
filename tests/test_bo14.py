@@ -26,7 +26,7 @@ def test_certificates_json_integrity():
     assert data["equivalence_n_le_20"]["pairs_checked"] == 10979
 
     certs = data["certificates"]
-    for key in ("nu5", "nu14", "nu27", "nu35"):
+    for key in ("nu5", "nu14", "nu27", "nu28", "nu35"):
         c = certs[key]
         assert c["total_neg"] == 0
         assert c["first_neg"] is None
@@ -42,6 +42,13 @@ def test_certificates_json_integrity():
     assert certs["nu27"]["self_conjugate_nu"] is True
     assert certs["nu27"]["bo14_c1_prime"] is False
     assert certs["nu27"]["bo14_c1_c2"] is False
+    assert certs["nu28"]["self_conjugate_nu"] is False
+    assert certs["nu28"]["bo14_c1_prime"] is False
+    assert certs["nu28"]["bo14_c1_c2"] is False
+    assert certs["nu28"]["total_nonzero_nu_pairs"] == 158373
+    assert certs["nu28"]["total_zeros"] == 30
+    le26 = json.loads((ROOT / "data" / "staircase_le26.json").read_text(encoding="utf-8"))
+    assert le26["total_pairs"] == 6894 and le26["conjugation_reps"] == 3462 and le26["failures"] == 0
     assert certs["nu35"]["self_conjugate_nu"] is False
     assert certs["nu35"]["bo14_c1_prime"] is False
     assert certs["nu35"]["bo14_c1_c2"] is False
@@ -106,3 +113,12 @@ def test_hook_vs_aitken_exact_agreement():
         assert ex1 == ex2
         dim_lr = sum(c * vi.hook_dim(e) for e, c in ex1.items())
         assert dim_lr == vi.skew_dim_aitken(lam, alpha)
+
+
+def test_equality_pair_L_shape_structure():
+    data = json.loads((ROOT / "data" / "certificates.json").read_text(encoding="utf-8"))
+    certs = data["certificates"]
+    assert vzf.verify_equality_structure(certs["nu5"], 1, 1, True) == 4
+    assert vzf.verify_equality_structure(certs["nu14"], 2, 2, True) == 9
+    assert vzf.verify_equality_structure(certs["nu27"], 3, 3, True) == 16
+    assert vzf.verify_equality_structure(certs["nu35"], 3, 4, False) == 16
