@@ -41,7 +41,7 @@
 \begin{abstract}
 In \emph{Electronic J.\ Combin.}\ 21(3) (2014), \#P3.46 (arXiv:1310.2930), Ballantine and Orellana conjecture a necessary and sufficient criterion (Conjectures~I, II, and~3.6) for the Schur-positivity of $s_{\mu'} s_{\mu^c} - s_{\nu'} s_{\nu^c}$, where $\nu \vdash n$, $\mu \vdash n+1$, $\nu \subseteq \mu$, and complements are taken in a square $(m^m)$ with $m \ge \mu_1 + \ell(\mu)$. They also propose a Lex-Minimality Conjecture (Section~4.3, p.~30) and assert in Corollary~6.5 (p.~34) that no self-conjugate partition is covered.
 
-We establish four main results. First, we give a self-contained bipartite Schur reduction showing that $\mu$ covers $\nu$ if and only if $\langle s_{\mu/\eta}, s_{\mu'/\tau} \rangle \ge \langle s_{\nu/\eta}, s_{\nu'/\tau} \rangle$ for all $\eta \subseteq \nu$ and $\tau \vdash |\eta|$. Second, using a known skew-shape row dominance theorem (for which we include a corrected self-contained proof), we prove the Lex-Minimality Conjecture for \emph{all} partitions $\beta$ (not only type~1): $\eta_0 = r(\beta/(\beta\cap\beta'))$ is the unique minimum in weak dominance order (hence in lexicographic and size-then-lex order) among all $\eta$ occurring in $s_{\beta'} s_{\beta^c}$, with multiplicity $c_{\beta',\beta^c}^{\eta_0^c+\eta_0'} = 1$. Third, via a mirror-corner obstruction and a column-stripping bijection, we prove the sharp staircase necessity theorem: if $\mu = \nu \cup \{(k,j)\}$ covers $\nu$, then $\delta_{j+k-1} \subseteq \mu$, where $\delta_d = (d, d-1, \dots, 1)$. This yields the restricted implication $[\mu \text{ covers } \nu \land \text{(C1)}] \implies \text{(C2)}$ together with unconditional proofs of uniqueness (Corollary~3.13) and non-iterability (Corollary~3.15) of covers. Fourth, we prove that the published conditions~(C1') and~(C1) are strictly stronger than staircase necessity: an infinite family $\nu_{s,i} = \delta_{i+s+1} \setminus \{(s+1,i+1)\}$ ($s,i \ge 3$) satisfies $\delta_{i+s+1} \subseteq \delta_{i+s+1}$ yet fails~(C1') and~(C1) in both orientations, with $n = 27$ the unique minimum weight for any such discrepancy. We certify that $\nu_{27} = \delta_7 \setminus \{(4,4)\} \to \delta_7$ ($n = 27$, self-conjugate), $\nu_{28} = (8,6,5,3,3,2,1) \to (8,6,5,4,3,2,1)$ ($n = 28$, non-self-conjugate), and $\nu_{35} = \delta_8 \setminus \{(4,5)\} \to \delta_8$ ($n = 35$, non-self-conjugate) are genuine covers, refuting Conjectures~I, II, and~3.6, and verify exhaustively that all 6{,}894 staircase candidates with $1 \le n \le 26$ are covers, establishing global minimality of $\nu_{27}$. Finally, we identify an internal inconsistency in \cite{BO14}: the intended statement of Corollary~6.5 already contradicts Theorem~5.6 of \cite{BO14} at the minimal nonempty self-conjugate cover $\nu_5 = (3,1,1) \to \delta_3$, which we independently confirm alongside $\nu_{14} = (5,4,2,2,1) \to \delta_5$ and $\nu_{27}$. Exact computational and pure-\texttt{Init} Lean~4.36.0 verification scopes are documented explicitly in Table~\ref{tab:overview} and Appendix~\ref{app:verify}.
+We establish five main results. First, we give a self-contained bipartite Schur reduction showing that $\mu$ covers $\nu$ if and only if $\langle s_{\mu/\eta}, s_{\mu'/\tau} \rangle \ge \langle s_{\nu/\eta}, s_{\nu'/\tau} \rangle$ for all $\eta \subseteq \nu$ and $\tau \vdash |\eta|$. Second, using the skew-shape row dominance theorem of McNamara (for which we include a short self-contained proof), we prove the Lex-Minimality Conjecture for \emph{all} partitions $\beta$ (not only type~1): $\eta_0 = r(\beta/(\beta\cap\beta'))$ is the unique minimum in weak dominance order (hence in lexicographic and size-then-lex order) among all $\eta$ occurring in $s_{\beta'} s_{\beta^c}$, with multiplicity $c_{\beta',\beta^c}^{\eta_0^c+\eta_0'} = 1$. Third, via a mirror-corner obstruction and a column-stripping bijection, we prove sharp staircase necessity: if $\mu = \nu \cup \{(k,j)\}$ covers $\nu$ (with $(k,j) \notin \nu$), then $\delta_{j+k-1} \subseteq \mu$, where $\delta_d = (d, d-1, \dots, 1)$. This yields the restricted implication $[\mu \text{ covers } \nu \land \text{(C1)}] \implies \text{(C2)}$ together with unconditional proofs of BO14 Corollaries~3.13 (uniqueness) and~3.15 (non-iterability). Fourth, we prove that published conditions~(C1') and~(C1) are strictly stronger than staircase necessity: for all $s, i \ge 3$, $\nu_{s,i} = \delta_{i+s+1} \setminus \{(s+1,i+1)\}$ and $\mu_{s,i} = \delta_{i+s+1}$ satisfy the staircase condition yet fail~(C1') and~(C1) in both orientations, with $n = 27$ the unique minimum weight for any such discrepancy. By exact integer computation (independently re-verified in full for $\nu_5, \nu_{14}, \nu_{27}$, and on sampled layers for $\nu_{28}, \nu_{35}$), we certify that $\nu_{27} = \delta_7 \setminus \{(4,4)\} \to \delta_7$, $\nu_{28} = (8,6,5,3,3,2,1) \to (8,6,5,4,3,2,1)$, and $\nu_{35} = \delta_8 \setminus \{(4,5)\} \to \delta_8$ are genuine covers, refuting Conjectures~I, II, and~3.6; exhaustive exact computation on all 6{,}894 staircase candidate pairs with $1 \le n \le 26$ finds 0 failures, establishing (computer-assisted) global minimality of $\nu_{27}$. Fifth, we identify an internal inconsistency in \cite{BO14}: the intended statement of Corollary~6.5 already contradicts Theorem~5.6 of \cite{BO14} at the minimal nonempty self-conjugate cover $\nu_5 = (3,1,1) \to \delta_3$ (confirmed directly in $(6^6)$), alongside $\nu_{14} = (5,4,2,2,1) \to \delta_5$ and $\nu_{27}$. Selected diagram-level lemmas and finite partition/predicate checks are machine-checked in pure-\texttt{Init} Lean~4.36.0 (Table~\ref{tab:overview}, Appendix~\ref{app:verify}).
 \end{abstract}
 
 \section{Introduction}
@@ -80,12 +80,12 @@ Result & Scope & Status / Witness & Verification Layer \\
 Bipartite reduction (Thm.~\ref{thm:bipartite}) & All $\nu, \mu$ & Exact equivalence & Analytical proof \\
 Skew row dominance (Thm.~\ref{thm:skew-dom}) & All skew $D$ & Known \cite{McNamara13}; self-cont.\ proof & Analytical proof; Lean (cap-sum lemma) \\
 Lex-Minimality (Thm.~\ref{thm:lex-min}) & All $\beta$ & Generalizes BO14 & Analytical proof; Lean ($\alpha{=}\kappa$, lex); Py tests ($n \le 12$, type~1 $n \le 16$) \\
-Staircase necessity (Thm.~\ref{thm:staircase-nec}) & All $\nu, \mu$ & $\delta_{j+k-1} \subseteq \mu$ & Analytical proof; Lean (anti-diag, strip, mirror) \\
+Staircase necessity (Thm.~\ref{thm:staircase-nec}) & All $\nu, \mu$ & $\delta_{j+k-1} \subseteq \mu$ & Analytical proof; Lean (diagram-level strip/mirror dichotomy only) \\
 Uniqueness / non-iterability (Cors.~\ref{cor:unique}, \ref{cor:no-chain}) & All $\nu, \mu$ & Unconditional (BO14 Cors.~3.13, 3.15) & Analytical proof; Lean (diagram implications) \\
 Minimality bound (Thm.~\ref{thm:min-bound}) & All $\nu$ & $a, b \ge 3$, $|\nu| \ge 27$ & Analytical proof; Lean (bound lemma) \\
 Infinite (C1')-failure family (Thm.~\ref{thm:infinite-fail}) & All $s, i \ge 3$ & Fails (C1')/(C1) & Analytical proof; Lean (predicate theorem) \\
 Staircase positivity ($1 \le n \le 26$) & 6{,}894 pairs (3{,}462 reps) & 0 failures & Exact Py (primary) \\
-Intended Cor.~6.5 ($\nu_5, \nu_{14}$) & $n = 5$ (min $n{\ge}1$), $14$ & Also BO14 Thm.~5.6 for $\nu_5$ & Exact Py; JT $(6^6)$ ($\nu_5$); full tr-LR; Lean (partition/CS certs) \\
+Intended Cor.~6.5 ($\nu_5, \nu_{14}$) & $n = 5$ (min $n{\ge}1$), $14$ & Also BO14 Thm.~5.6 for $\nu_5$ & Exact Py; JT $(6^6)$ ($\nu_5$); full tr-LR; Lean (partition/$\nu_5$-CS certs) \\
 Conj.~I/II/3.6 disproof ($\nu_{27}$) & $n = 27$ (min, SC) & 95{,}316 pairs, 0 neg & Exact Py; full tr-LR; Lean (partition/predicate certs) \\
 Conj.~I/II/3.6 disproof ($\nu_{28}$) & $n = 28$ (non-SC) & 158{,}373 pairs, 0 neg & Exact Py; sampled tr-LR; Lean (partition/predicate certs) \\
 Conj.~I/II/3.6 disproof ($\nu_{35}$) & $n = 35$ (non-SC) & 950{,}288 pairs, 0 neg & Exact Py; sampled tr-LR; Lean (partition/predicate certs) \\
@@ -97,11 +97,11 @@ Conj.~I/II/3.6 disproof ($\nu_{35}$) & $n = 35$ (non-SC) & 950{,}288 pairs, 0 ne
 
 \section{Bipartite Schur Reduction}\label{sec:bipartite}
 
-Given a square $(m^m)$ and a partition $\lambda$ with $\lambda_1 \le m + \ell(\mu)$ and $\ell(\lambda) \le m + \mu_1$, define the \emph{canonical decomposition} $\lambda = (\widehat{\eta}^c + \gamma, \sigma)$ relative to $(m^m)$ by setting
+Given a square $(m^m)$ and a partition $\lambda \vdash m^2$ (so $\lambda_{m+1} \le m$, ensuring $(m+1, m+1) \notin \lambda$), define the \emph{canonical decomposition} $\lambda = (\widehat{\eta}^c + \gamma, \sigma)$ relative to $(m^m)$ by setting
 \[
 \widehat{\eta}^c := \lambda \cap (m^m), \qquad \widehat{\eta} := ((m^m)/\widehat{\eta}^c)^*,
 \]
-and letting $\gamma$ be the partition formed by the boxes of $\lambda$ with column $> m$ (rows $1, \dots, m$) and $\sigma$ the partition formed by the boxes of $\lambda$ with row $> m$ (columns $1, \dots, m$). Whenever $m \ge \mu_1 + \ell(\mu)$ and $\mu^c \subseteq \lambda$, the skew diagram $\lambda/\mu^c$ is the disjoint union of three components lying in pairwise separated blocks of rows and columns: $\gamma$ (rows $\le \mu_1$, cols $> m$), $(\mu/\widehat{\eta})^*$ (rows $m - \ell(\mu) + 1, \dots, m$ and cols $m - \mu_1 + 1, \dots, m$), and $\sigma$ (rows $> m$, cols $\le \ell(\mu)$), whenever $\ell(\gamma) \le \mu_1$ and $\sigma_1 \le \ell(\mu)$. (If $\ell(\gamma) > \mu_1$ or $\sigma_1 > \ell(\mu)$, then $\lambda/\mu^c$ contains a column of length $> \mu_1$ or a row of length $> \ell(\mu)$, so $c_{\mu', \mu^c}^\lambda = 0$ because $\mu'$ has $\mu_1$ parts each at most $\ell(\mu)$.)
+and letting $\gamma$ be the partition formed by the boxes of $\lambda$ with column $> m$ (necessarily in rows $1, \dots, m$) and $\sigma$ the partition formed by the boxes of $\lambda$ with row $> m$ (necessarily in columns $1, \dots, m$). More generally, writing $\lambda = (\eta^c + \gamma, \sigma)$ denotes adding $\gamma$ to the first $\ell(\gamma) \le m$ rows of $\eta^c$ and appending $\sigma$ below row $m$ (with $\sigma_1 \le m$). Whenever $m \ge \mu_1 + \ell(\mu)$ and $\mu^c \subseteq \lambda$, the skew diagram $\lambda/\mu^c$ is the disjoint union of three components lying in pairwise separated blocks of rows and columns: $\gamma$ (rows $\le \mu_1$, cols $> m$), $(\mu/\widehat{\eta})^*$ (rows $m - \ell(\mu) + 1, \dots, m$ and cols $m - \mu_1 + 1, \dots, m$), and $\sigma$ (rows $> m$, cols $\le \ell(\mu)$), whenever $\ell(\gamma) \le \mu_1$ and $\sigma_1 \le \ell(\mu)$. (If $\ell(\gamma) > \mu_1$ or $\sigma_1 > \ell(\mu)$, then $\lambda/\mu^c$ contains a column of length $> \mu_1$ or a row of length $> \ell(\mu)$, so $c_{\mu', \mu^c}^\lambda = 0$ because $\mu'$ has $\mu_1$ parts each at most $\ell(\mu)$.)
 
 When $\gamma, (\mu/\widehat{\eta})^*, \sigma$ are mutually separated as above, the skew Schur function factors as $s_{\lambda/\mu^c} = s_\gamma s_{(\mu/\widehat{\eta})^*} s_\sigma$. Using the $180^\circ$-rotation invariance $s_{D^*} = s_D$ (Stanley \cite[Ex.~7.56(a)]{StanleyEC2}), the Littlewood-Richardson coefficient in $s_{\mu'} s_{\mu^c}$ is
 \begin{equation}\label{eq:canon-fact}
@@ -239,7 +239,7 @@ Any nonzero term requires $|\alpha| = |\mu| - |\eta_0| = (|\nu| + 1) - (|\nu| - 
 \end{proof}
 
 \begin{lemma}[Column-Stripping Bijection]\label{lem:strip}
-Let $\nu$ be a partition, let $x = (k, j)$ be an outer corner of $\nu$ with $\mu = \nu \cup \{x\}$, and let $p$ be an integer with $0 \le p < j$ and $p < \nu_1$. Put $\tilde{\nu} = \nu^{(p)}$ and $\tilde{\mu} = \mu^{(p)}$. For any partition $\tilde{\eta} \subseteq \tilde{\nu}$, define $\varepsilon$ by $\varepsilon' = (\nu'_1, \dots, \nu'_p, \tilde{\eta}'_1, \tilde{\eta}'_2, \dots)$. Then $\varepsilon$ is a partition with $\varepsilon \subseteq \nu$, and for any $m \ge \mu_1 + \ell(\mu)$,
+Let $\nu$ be a partition, let $x = (k, j)$ be an outer corner of $\nu$ with $\mu = \nu \cup \{x\}$, and let $p$ be an integer with $0 \le p < j$ and $p < \nu_1$. Put $\tilde{\nu} = \nu^{(p)}$ and $\tilde{\mu} = \mu^{(p)}$. For any partition $\tilde{\eta} \subseteq \tilde{\nu}$, define $\varepsilon$ by $\varepsilon' = (\nu'_1, \dots, \nu'_p, \tilde{\eta}'_1, \tilde{\eta}'_2, \dots)$. Then $\varepsilon$ is a partition with $\varepsilon \subseteq \nu$, and for any $m \ge \mu_1 + \ell(\mu)$ (taking all complements in $(m^m)$, which also satisfies $m \ge \tilde{\mu}_1 + \ell(\tilde{\mu})$),
 \[
 c_{\nu', \nu^c}^{\varepsilon^c + \varepsilon'} = c_{\tilde{\nu}', \tilde{\nu}^c}^{\tilde{\eta}^c + \tilde{\eta}'}
 \qquad \text{and} \qquad
@@ -280,6 +280,14 @@ Now compare $r$ and $j$:
 All three cases yield a contradiction. Hence $\delta_d \subseteq \mu$.
 \end{proof}
 
+\begin{corollary}[Unconditional Uniqueness; BO14 Corollary~3.13]\label{cor:unique}
+For any partition $\nu$, there is at most one box $x = (k, j) \notin \nu$ such that $\delta_{j+k-1} \setminus \{x\} \subseteq \nu$. Consequently, every partition $\nu$ is covered by at most one partition $\mu$.
+\end{corollary}
+
+\begin{proof}
+Suppose $x_1 = (k_1, j_1)$ and $x_2 = (k_2, j_2)$ are two distinct boxes outside $\nu$ with $\delta_{j_1+k_1-1} \setminus \{x_1\} \subseteq \nu$ and $\delta_{j_2+k_2-1} \setminus \{x_2\} \subseteq \nu$. Without loss of generality assume $j_1 + k_1 \le j_2 + k_2$. Then $x_1 \in \delta_{j_1+k_1-1} \subseteq \delta_{j_2+k_2-1}$ and $x_1 \neq x_2$, so $x_1 \in \delta_{j_2+k_2-1} \setminus \{x_2\} \subseteq \nu$, contradiction. If $\mu_1 = \nu \cup \{x_1\}$ and $\mu_2 = \nu \cup \{x_2\}$ both cover $\nu$, then Theorem~\ref{thm:staircase-nec} gives $\delta_{j_t+k_t-1} \setminus \{x_t\} \subseteq \nu$ for $t = 1, 2$, hence $x_1 = x_2$ and $\mu_1 = \mu_2$.
+\end{proof}
+
 \begin{corollary}[Unrestricted Staircase Necessity and Restricted (C1)$\Rightarrow$(C2)]\label{cor:only-if}
 For all partitions $\nu \vdash n$ and $\mu \vdash n+1$ with $\nu \subseteq \mu$:
 \begin{enumerate}[label=\emph{(\roman*)}]
@@ -290,15 +298,7 @@ For all partitions $\nu \vdash n$ and $\mu \vdash n+1$ with $\nu \subseteq \mu$:
 \end{corollary}
 
 \begin{proof}
-Part~(i) is Theorem~\ref{thm:staircase-nec}. For (ii), if $\nu$ satisfies (C1), then by Theorem~3.7 of \cite{BO14} it satisfies (C1'): letting $\delta_d$ be the smallest staircase not contained in $\nu$, there is a unique box $x_0 = (a+1, b+1) \in \delta_d \setminus \nu$ with $a + b + 1 = d$, so $\delta_d \setminus \{x_0\} \subseteq \nu$. By Corollary~\ref{cor:unique}, $x_0$ is the unique box outside $\nu$ satisfying $\delta_{j+k-1} \setminus \{(k,j)\} \subseteq \nu$. Thus $\mu = \nu \cup \{x_0\}$, which is (C2') and equivalently (C2).
-\end{proof}
-
-\begin{corollary}[Unconditional Uniqueness; BO14 Corollary~3.13]\label{cor:unique}
-Every partition $\nu$ is covered by at most one partition $\mu$.
-\end{corollary}
-
-\begin{proof}
-Suppose $x_1 = (k_1, j_1)$ and $x_2 = (k_2, j_2)$ are two distinct boxes outside $\nu$ with $\delta_{j_1+k_1-1} \setminus \{x_1\} \subseteq \nu$ and $\delta_{j_2+k_2-1} \setminus \{x_2\} \subseteq \nu$. Without loss of generality assume $j_1 + k_1 \le j_2 + k_2$. Then $x_1 \in \delta_{j_1+k_1-1} \subseteq \delta_{j_2+k_2-1}$ and $x_1 \neq x_2$, so $x_1 \in \delta_{j_2+k_2-1} \setminus \{x_2\} \subseteq \nu$, contradiction.
+Part~(i) is Theorem~\ref{thm:staircase-nec}. For (ii), suppose $\nu$ satisfies (C1). By conjugation symmetry (Proposition~3.2 of \cite{BO14}), assume $\nu$ itself has the form $\beta + (s^s) + \alpha$ with $\ell(\alpha) \le s$, $\beta_1 = i$, and $\beta$ containing $(i^{s+2}, i-1, \dots, 1)$ (if instead $\nu'$ has this form, apply the argument to $(\nu', \mu')$). Then $x_0 = (s+1, i+1) \notin \nu$, and $\delta_{i+s+1} \setminus \{x_0\} \subseteq \nu$: for $r = 1$ (when $s \ge 1$), $\alpha \neq \emptyset$ gives $\nu_1 \ge i + s + 1$; for $2 \le r \le s$, $\nu_r \ge i + s \ge i + s + 2 - r$; row $s+1$ has $\nu_{s+1} = i$; and rows $r \ge s+2$ have $\nu_r \ge i + s + 2 - r$ by~(C1)(i). By Theorem~\ref{thm:staircase-nec} and Corollary~\ref{cor:unique}, the unique added box of $\mu$ must be $x_0 = (s+1, i+1)$, so $\mu = \beta + (s^s, 1) + \alpha$, which is~(C2).
 \end{proof}
 
 \begin{corollary}[Unconditional Non-Iterability; BO14 Corollary~3.15]\label{cor:no-chain}
@@ -311,7 +311,7 @@ Suppose $\mu = \nu \cup \{x\}$ covers $\nu$ with $x = (k, j)$, and $\tau = \mu \
 
 \section{Gap Between BO14 (C1') and Staircase Necessity, and Counterexamples}\label{sec:counterexamples}
 
-Comparing Theorem~\ref{thm:staircase-nec} with published condition~(C1') isolates the exact extra constraint in \cite{BO14}: given $\delta_{a+b+1} \setminus \nu = \{(a+1, b+1)\}$, condition~(C1') additionally demands $(a, a+b) \in \nu$ or $(a+b, b) \in \nu$. Equivalently, in condition~(C1), \cite{BO14} places the full square $(s^s)$ above and to the right of $(s+1, i+1)$ (forcing $\nu_s \ge i + s$) rather than the staircase $\delta_s$ (which requires only $\nu_s \ge i + 2$).
+Comparing Theorem~\ref{thm:staircase-nec} with published condition~(C1') isolates the exact extra constraint in \cite{BO14}: given $\delta_{a+b+1} \setminus \nu = \{(a+1, b+1)\}$, condition~(C1') additionally demands $(a, a+b) \in \nu$ or $(a+b, b) \in \nu$. Equivalently, in condition~(C1), \cite{BO14} places the full square $(s^s)$ above and to the right of $(s+1, i+1)$ (forcing $\nu_r \ge i + s$ for $1 \le r \le s$, with $\nu_1 \ge i + s + 1$ from $\alpha \neq \emptyset$) rather than the staircase requirement $\nu_r \ge i + s + 2 - r$ for $1 \le r \le s$.
 
 \begin{proposition}[BO14 (C1')-(C2') implies the staircase condition]\label{prop:c1p-implies}
 If a pair $(\nu, \mu)$ satisfies published conditions~(C1') and~(C2') of \cite{BO14} with added box $(a+1, b+1)$, then $\delta_{a+b+1} \subseteq \mu$.
@@ -345,7 +345,7 @@ Then $\nu_{s,i}$ is a valid partition, $\delta_d \subseteq \mu_{s,i}$, $\delta_d
 \end{theorem}
 
 \begin{proof}
-Since $(s+1) + (i+1) = d + 1$, the box $(s+1, i+1)$ is a removable corner of $\delta_d$, so $\nu_{s,i}$ is a valid partition and $\delta_d \setminus \nu_{s,i} = \{(s+1, i+1)\}$. For $(a, b) = (s, i)$, we have $a + (a+b) = 2s + i = d + (s - 1) \ge d + 2 > d + 1$, so $(a, a+b) \notin \delta_d$ and thus $(a, a+b) \notin \nu_{s,i}$. Similarly, $(a+b) + b = s + 2i = d + (i - 1) \ge d + 2 > d + 1$, so $(a+b, b) \notin \nu_{s,i}$. Hence $\nu_{s,i}$ fails (C1'). By symmetry $\nu_{s,i}' = \nu_{i,s}$, $\nu_{s,i}'$ also fails (C1'). By Theorem~3.7 of \cite{BO14}, both orientations fail (C1).
+Since $(s+1) + (i+1) = d + 1$, the box $(s+1, i+1)$ is a removable corner of $\delta_d$, so $\nu_{s,i}$ is a valid partition and $\delta_d \setminus \nu_{s,i} = \{(s+1, i+1)\}$. For $(a, b) = (s, i)$, we have $a + (a+b) = 2s + i = d + (s - 1) \ge d + 2 > d + 1$, so $(a, a+b) \notin \delta_d$ and thus $(a, a+b) \notin \nu_{s,i}$. Similarly, $(a+b) + b = s + 2i = d + (i - 1) \ge d + 2 > d + 1$, so $(a+b, b) \notin \nu_{s,i}$. Hence $\nu_{s,i}$ fails (C1'). By symmetry $\nu_{s,i}' = \nu_{i,s}$, $\nu_{s,i}'$ also fails (C1'). Both orientations also fail~(C1) directly: if $\nu_{s,i}$ (or $\nu_{s,i}' = \nu_{i,s}$) had the form $\beta + (t^t) + \alpha$ satisfying~(C1), then as in the proof of Corollary~\ref{cor:only-if}(ii) its unique missing box from $\delta_{\beta_1+t+1}$ would be $(t+1, \beta_1+1)$, forcing $t = s$ and $\beta_1 = i$ (or $(i,s)$ for $\nu_{i,s}$); when $t \ge 3$, this requires row~$t$ to have length at least $\beta_1 + t$, contradicting $(\nu_{s,i})_s = i + 2 < i + s$ (and $(\nu_{i,s})_i = s + 2 < s + i$).
 \end{proof}
 
 \begin{theorem}[Certified Counterexamples to BO14 Conjectures~I, II, 3.6 and Intended Corollary~6.5]\label{thm:counterexamples}
@@ -360,7 +360,13 @@ For all sufficiently large squares $(m^m)$ with $m \ge \mu_1 + \ell(\mu)$:
 \begin{proof}[Proof and certification]
 By Theorem~\ref{thm:bipartite}, $\mu$ covers $\nu$ if and only if \eqref{eq:bipartite-ineq} holds for all $\eta \subseteq \nu$ and $\tau \vdash |\eta|$; entries where $\langle s_{\nu/\eta}, s_{\nu'/\tau} \rangle = 0$ satisfy \eqref{eq:bipartite-ineq} automatically by nonnegativity of Littlewood-Richardson coefficients.
 
-Using exact integer arithmetic in \texttt{scripts/verify\_zero\_float.py} (syntactic AST audit $(0, 0, 0)$), we evaluate \eqref{eq:F-coeff} exhaustively across all $0 \le |\eta| \le |\nu|$ and all $\alpha \subseteq \nu \cap \nu'$ of size $|\nu| - |\eta|$. Table~\ref{tab:certs} records the exact counts archived in \texttt{data/certificates.json}.
+Using exact integer arithmetic in \texttt{scripts/verify\_zero\_float.py} (syntactic AST audit $(0, 0, 0)$), for each weight $k = |\eta| = |\tau| \in \{0, \dots, n\}$ (with $n = |\nu|$) we compute the two coefficients separately on their respective summation domains:
+\[
+A_\nu(\eta, \tau) = \sum_{\substack{\alpha \subseteq \nu \cap \nu' \\ |\alpha| = n - k}} c_{\eta, \alpha}^\nu \, c_{\tau, \alpha}^{\nu'},
+\qquad
+A_\mu(\eta, \tau) = \sum_{\substack{\alpha \subseteq \mu \cap \mu' \\ |\alpha| = n + 1 - k}} c_{\eta, \alpha}^\mu \, c_{\tau, \alpha}^{\mu'}.
+\]
+The first sum enumerates every pair $(\eta, \tau)$ with $A_\nu(\eta, \tau) > 0$, and the second sum (over the full intersection $\mu \cap \mu'$ at weight $n + 1 - k$) verifies $A_\mu(\eta, \tau) \ge A_\nu(\eta, \tau)$ for every such pair. Table~\ref{tab:certs} records the exact counts archived in \texttt{data/certificates.json}.
 
 \begin{table}[ht]
 \centering
@@ -384,7 +390,7 @@ $\nu_{35}$ & $(8,7,6,4,4,3,2,1) \to \delta_8$ & 35 & No & No / No & 950{,}288 & 
 At weight $0$, $\emptyset \to (1)$ is a cover since $s_1 s_{(m^{m-1}, m-1)} - s_{(m^m)} = s_{(m+1, m^{m-2}, m-1)} + s_{(m^{m-1}, m-1, 1)}$ for $m \ge 2$. Now let $\nu$ be a nonempty self-conjugate partition covered by $\mu = \nu \cup \{x\}$. By conjugation symmetry (Proposition~3.2 of \cite{BO14}) and uniqueness (Corollary~\ref{cor:unique}), $\mu$ must be self-conjugate, so $x = (k, k)$ lies on the diagonal. Because $\nu \neq \emptyset$, we have $(1, 1) \in \nu$, hence $k \ge 2$. By Theorem~\ref{thm:staircase-nec}, $\delta_{2k-1} \setminus \{(k, k)\} \subseteq \nu$, so $|\nu| \ge |\delta_{2k-1}| - 1 \ge |\delta_3| - 1 = 5$.
 
 \emph{Global minimality of $n = 27$ for Conjectures~I, II, and~3.6.}
-For any $1 \le n \le 26$ and any $\nu \vdash n$, $\mu \vdash n+1$ with $\nu \subseteq \mu$: if $\delta_{j+k-1} \not\subseteq \mu$, then neither BO14 nor the true covering relation holds by Theorem~\ref{thm:staircase-nec} and Proposition~\ref{prop:c1p-implies}; if $\delta_{j+k-1} \subseteq \mu$, then $(\nu, \mu)$ satisfies $\text{(C1')} \land \text{(C2')}$ (and equivalently $\text{(C1)} \land \text{(C2)}$) by Theorem~\ref{thm:min-bound}. Finally, \texttt{scripts/verify\_staircase\_le26.py} exhaustively certifies positivity for all 6{,}894 staircase candidate pairs with $1 \le n \le 26$ (3{,}462 unique representatives up to conjugation), obtaining 0 failures (archived in \texttt{data/staircase\_le26.json}). Thus no counterexample exists for $1 \le n \le 26$.
+For any $1 \le n \le 26$ and any $\nu \vdash n$, $\mu \vdash n+1$ with $\nu \subseteq \mu$: if $\delta_{j+k-1} \not\subseteq \mu$, then neither BO14 nor the true covering relation holds by Theorem~\ref{thm:staircase-nec} and Proposition~\ref{prop:c1p-implies}; if $\delta_{j+k-1} \subseteq \mu$, then $(\nu, \mu)$ satisfies $\text{(C1')} \land \text{(C2')}$ (and equivalently $\text{(C1)} \land \text{(C2)}$) by Theorem~\ref{thm:min-bound}. Finally, \texttt{scripts/verify\_staircase\_le26.py} exhaustively certifies positivity for all 6{,}894 \emph{staircase candidate pairs} (pairs $(\nu, \mu)$ with $1 \le |\nu| \le 26$, $\nu \subseteq \mu$, $\mu \setminus \nu = \{(k,j)\}$, and $\delta_{j+k-1} \subseteq \mu$; 3{,}462 unique representatives up to conjugation), obtaining 0 failures (archived in \texttt{data/staircase\_le26.json}). Thus no counterexample exists for $1 \le n \le 26$.
 
 Failure of (C1') and (C1) for $\nu_{27}$ and $\nu_{35}$ follows analytically from Theorem~\ref{thm:infinite-fail}, and for $\nu_{28}$ directly because $\delta_7 \setminus \nu_{28} = \{(4,4)\}$ while $(3, 6) \notin \nu_{28}$ and $(6, 3) \notin \nu_{28}$ (and symmetrically for $\nu_{28}'$). These failures are also kernel-checked in Lean~4.36.0 (Appendix~\ref{app:verify}).
 
@@ -398,7 +404,7 @@ In \texttt{scripts/verify\_independent.py}:
 \end{proof}
 
 \begin{remark}[Internal inconsistency in BO14 Corollary~6.5]\label{rem:cor65}
-The printed Corollary~6.5 of \cite{BO14} writes $\mu \subseteq \nu$ with $|\mu| = |\nu| + 1$, making it vacuously true as typeset. Its intended statement ($\nu \subseteq \mu$) is already contradicted within \cite{BO14} itself: Theorem~5.6 (p.~32) proves that every type~2 partition with $\beta_1 = 1$ is covered by $\beta + (s^s, 1) + \alpha$, which applies directly to the self-conjugate partition $\nu_5 = (1,1,1) + (1) + (1) = (3,1,1)$, yielding $(3,1,1) \to (3,2,1)$. The likely source of the slip is placing Corollary~6.5 directly after Proposition~6.4 (which rules out covers when both $\nu$ and $\nu'$ are corner-symmetric) as if self-conjugate implied corner-symmetric. In fact, $\nu_5$ and $\nu_{14}$ fail corner symmetry (for $\nu_5$ at $(2,2)$, row~1 beyond column~1 has length~$2$ while row~2 has length~$1$; also by BO14 Proposition~6.3 since both are type~2), and $\nu_{27}$ fails corner symmetry separately at $(4,4)$ even though it fails~(C1).
+The printed Corollary~6.5 of \cite{BO14} writes $\mu \subseteq \nu$ with $|\mu| = |\nu| + 1$, making it vacuously true as typeset. Its intended statement ($\nu \subseteq \mu$) is already contradicted within \cite{BO14} itself: Theorem~5.6 (p.~32) proves that every type~2 partition with $\beta_1 = 1$ is covered by $\beta + (s^s, 1) + \alpha$, which applies directly to the self-conjugate partition $\nu_5 = (1,1,1) + (1) + (1) = (3,1,1)$, yielding $(3,1,1) \to (3,2,1)$. For reference, Proposition~6.4 of \cite{BO14} rules out covers when both $\nu$ and $\nu'$ are corner-symmetric; the self-conjugate partitions $\nu_5$, $\nu_{14}$, and $\nu_{27}$ are not corner-symmetric (for $\nu_5 = (3,1,1)$ at the outer corner $(2,2)$, the boxes in row~$1$ and columns $\ge 2$ form a $1 \times 2$ rectangle rather than a self-conjugate diagram; similarly $\nu_5$ and $\nu_{14}$ are type~2, so Proposition~6.3 of \cite{BO14} already precludes corner symmetry).
 \end{remark}
 
 \begin{remark}[Exact equality-pair structure in Table~\ref{tab:certs}]\label{rem:zeros}
@@ -417,10 +423,10 @@ For any partition $\lambda$ and integers $a, b \ge 0$, define the L-shaped subpa
 \end{itemize}
 \end{remark}
 
-\begin{remark}[Corrected Staircase Criterion]
-Combining Theorems~\ref{thm:staircase-nec} and~\ref{thm:counterexamples}, the natural replacement for Ballantine and Orellana's Conjectures~I, II, and~3.6 is the pure staircase criterion:
+\begin{remark}[Proposed Staircase Conjecture]
+Combining Theorems~\ref{thm:staircase-nec} and~\ref{thm:counterexamples}, the natural replacement for Ballantine and Orellana's Conjectures~I, II, and~3.6 is the following conjecture: for all partitions $\nu \vdash n$ and $\mu \vdash n+1$ with $\nu \subseteq \mu$ and unique added box $\mu \setminus \nu = \{(k, j)\}$, in the stable regime $m \ge \mu_1 + \ell(\mu)$,
 \[
-\mu \text{ covers } \nu \iff \mu = \nu \cup \{(k, j)\} \text{ and } \delta_{j+k-1} \subseteq \mu.
+\mu \text{ covers } \nu \iff \delta_{j+k-1} \subseteq \mu.
 \]
 We have proved necessity unconditionally for all partitions (Theorem~\ref{thm:staircase-nec}), verified equivalence of the three \emph{pair} predicates $\text{(C1')} \land \text{(C2')}$, $\text{(C1)} \land \text{(C2)}$, and $\delta_{j+k-1} \subseteq \mu$ across all 10{,}979 one-box extensions with $1 \le n \le 20$ (zero mismatches), certified sufficiency exhaustively for all 6{,}894 staircase candidate pairs with $1 \le n \le 26$ (zero failures), and certified sufficiency on the non-(C1') cases $\nu_{27}$, $\nu_{28}$, and $\nu_{35}$. A general analytical proof of staircase sufficiency remains open.
 \end{remark}
@@ -428,7 +434,7 @@ We have proved necessity unconditionally for all partitions (Theorem~\ref{thm:st
 \appendix
 \section{Verification Architecture and Audited Lean~4.36.0 Declarations}\label{app:verify}
 
-All computational and formal artifacts reside in the public MIT repository \texttt{ballantine-orellana-schur-square} with LF line endings verified by \texttt{SHA256SUMS}.
+All computational and formal artifacts reside in the public MIT repository \texttt{ballantine-orellana-schur-square} with checksums verified by \texttt{SHA256SUMS} (LF line endings checked separately).
 
 \subsection{Exact Separation of Verification Layers}\raggedright
 
